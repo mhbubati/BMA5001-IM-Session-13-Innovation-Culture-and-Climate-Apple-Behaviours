@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>Apple Culture → Innovation Climate</title>
+<style>
+  /* --- 1. Variables & Reset --- */
+  :root {
+    --bg-dark: #0f172a;
+    --bg-panel: rgba(30, 41, 59, 0.7);
+    --border: rgba(255, 255, 255, 0.1);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-glow: rgba(56, 189, 248, 0.4);
+    --focus-ring: 0 0 0 3px var(--accent-glow);
+    
+    /* Dimension Colors */
+    --c-lv: #f59e0b; --c-ps: #10b981; --c-cn: #3b82f6;
+    --c-au: #8b5cf6; --c-rr: #ec4899; --c-rt: #f43f5e; --c-vn: #14b8a6;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-dark);
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.08), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.08), transparent 25%);
+    color: var(--text-main);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* --- 2. Layout & Typography --- */
+  .wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(to right, #fff, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+  }
+
+  h2 { font-size: 1.3rem; margin-top: 0; color: #fff; }
+  p.meta { color: var(--text-muted); font-size: 0.9rem; margin-top: 0; }
+
+  /* --- 3. Components --- */
+  .panel {
+    background: var(--bg-panel);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+
+  .callout {
+    border-left: 4px solid var(--accent);
+    background: rgba(30, 41, 59, 0.5);
+  }
+
+  .callout ul {
+    padding-left: 1.2rem;
+    margin: 0.5rem 0;
+    color: var(--text-muted);
+  }
+  
+  .callout li { margin-bottom: 0.5rem; }
+
+  /* Buttons */
+  .btn-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  
+  .btn {
+    background: var(--accent);
+    color: #0f172a;
+    border: none;
+    padding: 14px 20px; /* Larger touch target */
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    touch-action: manipulation; /* Improves touch response */
+    min-height: 48px; /* Accessibility standard */
+  }
+  
+  .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 15px -3px var(--accent-glow); }
+  .btn:active:not(:disabled) { transform: translateY(0); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(1); }
+  
+  .btn.secondary { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
+  .btn.secondary:hover:not(:disabled) { background: rgba(255,255,255,0.05); box-shadow: none; }
+  
+  .btn.ghost { background: transparent; color: var(--text-muted); border: 1px dashed var(--border); }
+  .btn.ghost:hover:not(:disabled) { color: var(--text-main); border-color: var(--text-muted); box-shadow: none; }
+
+  /* --- 4. Game Grid --- */
+  .game-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  /* Tablet & Desktop */
+  @media (min-width: 768px) { 
+    .game-grid { grid-template-columns: 1.2fr 0.8fr; } 
+    h1 { font-size: 2.2rem; }
+  }
+
+  /* Palette Chips */
+  .palette {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px; /* Larger for touch */
+    border-radius: 99px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: transform 0.15s ease, filter 0.15s ease;
+    user-select: none;
+    touch-action: manipulation;
+    min-height: 44px; /* Accessibility standard */
+  }
+
+  .chip:hover { filter: brightness(1.2); transform: scale(1.05); z-index: 2; }
+  .chip:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .chip:active { transform: scale(0.95); }
+
+  /* Chip Colors */
+  .dim-lv { background: linear-gradient(135deg, var(--c-lv), #d97706); }
+  .dim-ps { background: linear-gradient(135deg, var(--c-ps), #059669); }
+  .dim-cn { background: linear-gradient(135deg, var(--c-cn), #2563eb); }
+  .dim-au { background: linear-gradient(135deg, var(--c-au), #7c3aed); }
+  .dim-rr { background: linear-gradient(135deg, var(--c-rr), #db2777); }
+  .dim-rt { background: linear-gradient(135deg, var(--c-rt), #e11d48); }
+  .dim-vn { background: linear-gradient(135deg, var(--c-vn), #0d9488); }
+
+  /* Drop Zones (Behaviours) */
+  fieldset {
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    background: rgba(15, 23, 42, 0.4);
+    transition: all 0.2s ease;
+    touch-action: manipulation;
+  }
+
+  fieldset:focus-within {
+    border-color: var(--accent);
+    box-shadow: var(--focus-ring);
+    background: rgba(15, 23, 42, 0.8);
+  }
+
+  /* Active State (Crucial for Mobile) */
+  fieldset.active-target {
+    border-color: var(--accent);
+    border-style: solid;
+    box-shadow: 0 0 0 2px var(--accent-glow);
+    background: rgba(30, 41, 59, 0.9);
+    transform: scale(1.02);
+  }
+
+  legend {
+    padding: 0 10px;
+    font-weight: 700;
+    color: var(--text-main);
+    font-size: 1.05rem;
+    pointer-events: none; /* Let clicks pass to fieldset */
+  }
+
+  .drop-zone {
+    min-height: 70px; /* Larger target */
+    background: rgba(0,0,0,0.2);
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    transition: background 0.2s;
+  }
+  
+  .drop-zone.drag-over { background: rgba(56, 189, 248, 0.1); border: 1px dashed var(--accent); }
+
+  .chip-in-drop {
+    cursor: pointer;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+  
+  .remove-btn {
+    margin-left: 6px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    opacity: 0.7;
+    flex-shrink: 0;
+  }
+  .remove-btn:active { opacity: 1; background: rgba(255,255,255,0.2); }
+
+  /* --- 5. Results --- */
+  .score-display {
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 12px;
+  }
+  
+  .feedback-item {
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+  }
+  .feedback-item:last-child { border-bottom: none; }
+
+  .pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .pill.ok { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+  .pill.mid { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+  .pill.bad { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+  /* --- 6. Animations --- */
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  .animate-pop { animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+  /* Confetti Canvas */
+  #confetti-canvas {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 9999;
+  }
+
+  /* Mobile Specific Tweaks */
+  @media (max-width: 600px) {
+    .wrap { padding: 15px; }
+    h1 { font-size: 1.5rem; }
+    .btn { width: 100%; justify-content: center; }
+    .btn-group { flex-direction: column; }
+    .chip { width: 100%; justify-content: center; } /* Full width chips on mobile for easier tapping */
+    fieldset.active-target { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div class="wrap">
+  <header>
+    <h1>Map Apple Culture → Innovation Climate</h1>
+    <p class="meta">Match the dimensions to Apple's behaviours.</p>
+  </header>
+
+  <!-- Updated Instructions -->
+  <section class="panel callout" aria-labelledby="instTitle">
+    <h2 id="instTitle">How to Play</h2>
+    <ul>
+      <li><strong>Desktop:</strong> Drag a chip from the right and drop it into a behaviour box.</li>
+      <li><strong>Mobile/Tablet:</strong> <span style="color:var(--accent)">Tap a behaviour box first</span> (it will glow), then <span style="color:var(--accent)">tap a chip</span> to add it.</li>
+      <li><strong>Reuse Allowed:</strong> One dimension can fit <strong>multiple behaviours</strong>. You can use the same chip more than once.</li>
+      <li><strong>Optional:</strong> You do <strong>not</strong> need to use every dimension in the palette.</li>
+      <li>Each behaviour accepts up to <strong>two</strong> dimensions.</li>
+    </ul>
+  </section>
+
+  <section class="panel row" aria-label="Game controls">
+    <div class="btn-group">
+      <button class="btn" id="startBtn" type="button">
+        <span>▶</span> Start Game
+      </button>
+      <button class="btn secondary" id="submitBtn" type="button" disabled>
+        <span>✓</span> Submit Answers
+      </button>
+      <button class="btn ghost" id="resetBtn" type="button">
+        <span>↺</span> Reset
+      </button>
+    </div>
+  </section>
+
+  <section id="game-area" class="panel game-grid" aria-live="polite" hidden>
+    <!-- Left: Behaviours -->
+    <div>
+      <h2>Behaviours</h2>
+      <p class="meta">Tap a box to select it, then pick a dimension.</p>
+      <div id="behaviours-container"></div>
+    </div>
+
+    <!-- Right: Palette -->
+    <aside>
+      <h2>Climate Dimensions</h2>
+      <p class="meta">Drag or tap these to match.</p>
+      <div id="palette" class="palette" role="listbox" aria-label="Available dimensions"></div>
+      
+      <div style="margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 12px; font-size: 0.85rem; color: var(--text-muted);">
+        <strong>Legend:</strong><br>
+        <span style="color:var(--c-lv)">●</span> Leadership &nbsp;
+        <span style="color:var(--c-ps)">●</span> Safety &nbsp;
+        <span style="color:var(--c-cn)">●</span> Collaboration &nbsp;
+        <span style="color:var(--c-au)">●</span> Autonomy
+      </div>
+    </aside>
+  </section>
+
+  <section class="panel" id="results" hidden>
+    <h2 style="text-align:center">Analysis Results</h2>
+    <div class="score-display" id="scoreline"></div>
+    <div id="feedback-container"></div>
+    <div style="text-align:center; margin-top:20px;">
+      <button class="btn secondary" onclick="document.getElementById('startBtn').click()">Try Again</button>
+    </div>
+  </section>
+</div>
+
+<script>
+/**
+ * Game Configuration & Data
+ */
+const CONFIG = {
+  maxSelections: 2,
+  behaviours: [
+    "Secrecy",
+    "High design standards",
+    "Cross‑functional teams",
+    "Customer obsession",
+    "Leadership clarity & vision"
+  ],
+  dimensions: [
+    { label: "Leadership & Vision", class: "dim-lv" },
+    { label: "Psychological Safety", class: "dim-ps" },
+    { label: "Collaboration & Networks", class: "dim-cn" },
+    { label: "Autonomy & Freedom", class: "dim-au" },
+    { label: "Reward & Recognition", class: "dim-rr" },
+    { label: "Risk‑Taking Climate", class: "dim-rt" },
+    { label: "Values & Norms", class: "dim-vn" }
+  ],
+  answers: {
+    "Secrecy": ["Values & Norms", "Autonomy & Freedom"],
+    "High design standards": ["Values & Norms", "Reward & Recognition"],
+    "Cross‑functional teams": ["Collaboration & Networks", "Values & Norms"],
+    "Customer obsession": ["Leadership & Vision", "Values & Norms"],
+    "Leadership clarity & vision": ["Leadership & Vision", "Values & Norms"]
+  },
+  explanations: {
+    "Secrecy": "Secrecy protects focused teams from noise, supporting autonomy.",
+    "High design standards": "Quality is a core value; recognition reinforces this high bar.",
+    "Cross‑functional teams": "Integration reduces silos and accelerates problem-solving.",
+    "Customer obsession": "Leadership frames decisions around user experience.",
+    "Leadership clarity & vision": "A clear North Star aligns priorities and reduces friction."
+  }
+};
+
+/**
+ * Utility Functions
+ */
+const $ = (sel, ctx = document) => ctx.querySelector(sel);
+const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
+
+/**
+ * Confetti Effect (Simple Implementation)
+ */
+const Confetti = {
+  canvas: document.getElementById('confetti-canvas'),
+  ctx: null,
+  particles: [],
+  isActive: false,
+  
+  init() {
+    this.ctx = this.canvas.getContext('2d');
+    this.resize();
+    window.addEventListener('resize', () => this.resize());
+  },
+  
+  resize() {
+    this.canvas.width = window.innerWidth;
+    this.canvas.height = window.innerHeight;
+  },
+  
+  start() {
+    this.isActive = true;
+    this.particles = [];
+    for(let i=0; i<150; i++) {
+      this.particles.push({
+        x: Math.random() * this.canvas.width,
+        y: Math.random() * this.canvas.height - this.canvas.height,
+        vx: Math.random() * 4 - 2,
+        vy: Math.random() * 5 + 2,
+        color: `hsl(${Math.random()*360}, 70%, 50%)`,
+        size: Math.random() * 5 + 2
+      });
+    }
+    this.animate();
+  },
+  
+  animate() {
+    if(!this.isActive) return;
+    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    
+    this.particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      if(p.y > this.canvas.height) p.y = -10;
+      
+      this.ctx.fillStyle = p.color;
+      this.ctx.beginPath();
+      this.ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+      this.ctx.fill();
+    });
+    
+    requestAnimationFrame(() => this.animate());
+  },
+  
+  stop() {
+    this.isActive = false;
+    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+  }
+};
+
+/**
+ * Game Logic Class
+ */
+class Game {
+  constructor() {
+    this.activeFieldset = null;
+    this.initListeners();
+    this.start();
+  }
+
+  initListeners() {
+    $('#startBtn').addEventListener('click', () => this.start());
+    $('#resetBtn').addEventListener('click', () => {
+      if(confirm("Reset the game?")) this.start();
+    });
+    $('#submitBtn').addEventListener('click', () => this.evaluate());
+    
+    // Close keyboard on mobile when clicking outside
+    document.addEventListener('click', (e) => {
+      if(!e.target.closest('fieldset')) {
+        // Optional: blur active element if needed
+      }
+    });
+  }
+
+  start() {
+    Confetti.stop();
+    $('#results').hidden = true;
+    $('#game-area').hidden = false;
+    $('#submitBtn').disabled = true;
+    this.activeFieldset = null;
+    
+    this.renderPalette();
+    this.renderBehaviours();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  renderPalette() {
+    const container = $('#palette');
+    container.innerHTML = '';
+    shuffle(CONFIG.dimensions).forEach(dim => {
+      const chip = this.createChip(dim.label, dim.class, false);
+      // Only enable drag on non-touch devices ideally, but keeping for hybrid
+      chip.setAttribute('draggable', 'true');
+      chip.addEventListener('dragstart', (e) => {
+        e.dataTransfer.setData('text/plain', dim.label);
+        e.dataTransfer.effectAllowed = 'copy';
+      });
+      // Click handler is primary for mobile
+      chip.addEventListener('click', () => this.handleChipClick(dim.label));
+      container.appendChild(chip);
+    });
+  }
+
+  renderBehaviours() {
+    const container = $('#behaviours-container');
+    container.innerHTML = '';
+    shuffle(CONFIG.behaviours).forEach(beh => {
+      const fs = document.createElement('fieldset');
+      fs.dataset.behaviour = beh;
+      fs.tabIndex = 0; // Make focusable for keyboard
+      
+      fs.innerHTML = `
+        <legend>${beh}</legend>
+        <div class="drop-zone" role="list" aria-label="Drop zone for ${beh}"></div>
+      `;
+
+      const dropZone = $('.drop-zone', fs);
+
+      // Interaction Events
+      fs.addEventListener('focus', () => this.setActiveTarget(fs));
+      // Use pointerdown for faster mobile response than click
+      fs.addEventListener('pointerdown', (e) => {
+        if(e.target.classList.contains('remove-btn')) return;
+        this.setActiveTarget(fs);
+      });
+
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('drag-over');
+      });
+      dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('drag-over');
+        const label = e.dataTransfer.getData('text/plain');
+        this.addChipToZone(dropZone, label, beh);
+      });
+
+      container.appendChild(fs);
+    });
+  }
+
+  createChip(label, className, isInDrop) {
+    const btn = document.createElement('button');
+    btn.className = `chip ${className} ${isInDrop ? 'chip-in-drop animate-pop' : ''}`;
+    btn.type = 'button';
+    btn.dataset.label = label;
+    
+    const textSpan = document.createElement('span');
+    textSpan.textContent = label;
+    btn.appendChild(textSpan);
+
+    if (isInDrop) {
+      const remove = document.createElement('span');
+      remove.className = 'remove-btn';
+      remove.textContent = '×';
+      remove.title = 'Remove';
+      remove.addEventListener('click', (e) => {
+        e.stopPropagation();
+        btn.remove();
+        this.updateSubmitState();
+      });
+      btn.appendChild(remove);
+      btn.setAttribute('aria-label', `${label} (remove)`);
+    } else {
+      btn.setAttribute('aria-label', `Select ${label}`);
+    }
+    
+    return btn;
+  }
+
+  setActiveTarget(fs) {
+    if (this.activeFieldset) this.activeFieldset.classList.remove('active-target');
+    this.activeFieldset = fs;
+    fs.classList.add('active-target');
+    // Scroll into view smoothly if on mobile
+    fs.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  handleChipClick(label) {
+    if (!this.activeFieldset) {
+      // Visual feedback that they need to select a box first
+      const palette = $('#palette');
+      const originalBorder = palette.style.border;
+      palette.style.border = '2px solid var(--c-rt)';
+      setTimeout(() => palette.style.border = originalBorder, 300);
+      
+      // Optional: Alert for clarity on mobile
+      if(window.innerWidth < 768) {
+        // Avoid annoying alerts, maybe just a toast in future. 
+        // For now, the border flash is subtle feedback.
+      }
+      return;
+    }
+    const dropZone = $('.drop-zone', this.activeFieldset);
+    this.addChipToZone(dropZone, label, this.activeFieldset.dataset.behaviour);
+  }
+
+  addChipToZone(dropZone, label, behaviour) {
+    const currentChips = $$('.chip', dropZone);
+    if (currentChips.length >= CONFIG.maxSelections) {
+      // Visual feedback for full
+      dropZone.style.borderColor = 'var(--c-rt)';
+      setTimeout(() => dropZone.style.borderColor = '', 300);
+      return;
+    }
+    
+    // Prevent duplicates in same box
+    if (currentChips.some(c => c.dataset.label === label)) return;
+
+    const dimData = CONFIG.dimensions.find(d => d.label === label);
+    const chip = this.createChip(label, dimData.class, true);
+    
+    dropZone.appendChild(chip);
+    this.updateSubmitState();
+  }
+
+  updateSubmitState() {
+    const hasItems = $$('.chip-in-drop').length > 0;
+    $('#submitBtn').disabled = !hasItems;
+  }
+
+  evaluate() {
+    const feedbackContainer = $('#feedback-container');
+    feedbackContainer.innerHTML = '';
+    let totalScore = 0;
+    const maxScore = CONFIG.behaviours.length * CONFIG.maxSelections;
+
+    CONFIG.behaviours.forEach(beh => {
+      const fs = $$('fieldset').find(f => f.dataset.behaviour === beh);
+      const dropZone = $('.drop-zone', fs);
+      const userChoices = $$('.chip', dropZone).map(c => c.dataset.label);
+      const correctAnswers = CONFIG.answers[beh];
+      
+      // Calculate Score
+      let correctCount = 0;
+      let wrongCount = 0;
+      
+      userChoices.forEach(choice => {
+        if (correctAnswers.includes(choice)) correctCount++;
+        else wrongCount++;
+      });
+
+      // Logic: +1 for correct, -1 for wrong (min 0 per box)
+      let boxScore = Math.max(0, correctCount - wrongCount);
+      // Cap score at max selections per box
+      boxScore = Math.min(boxScore, CONFIG.maxSelections);
+      totalScore += boxScore;
+
+      // Generate Feedback HTML
+      const isPerfect = correctCount === correctAnswers.length && wrongCount === 0;
+      const isPartial = correctCount > 0;
+      
+      let badgeClass = 'bad';
+      let badgeText = 'Incorrect';
+      if (isPerfect) { badgeClass = 'ok'; badgeText = 'Perfect'; }
+      else if (isPartial) { badgeClass = 'mid'; badgeText = 'Partial'; }
+
+      const html = `
+        <div class="feedback-item animate-pop">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong>${beh}</strong>
+            <span class="pill ${badgeClass}">${badgeText}</span>
+          </div>
+          <div style="font-size:0.9rem; color:var(--text-muted);">
+            <div>Your choice: ${userChoices.length ? userChoices.join(', ') : 'None'}</div>
+            <div style="color:var(--accent); margin-top:4px;">Best fit: ${correctAnswers.join(', ')}</div>
+          </div>
+          <div style="margin-top:10px; padding:10px; background:rgba(255,255,255,0.05); border-radius:8px; font-size:0.9rem;">
+            💡 ${CONFIG.explanations[beh]}
+          </div>
+        </div>
+      `;
+      feedbackContainer.insertAdjacentHTML('beforeend', html);
+    });
+
+    // Show Results
+    $('#game-area').hidden = true;
+    $('#results').hidden = false;
+    const scoreEl = $('#scoreline');
+    scoreEl.innerHTML = `Score: ${totalScore} / ${maxScore}`;
+    
+    if (totalScore === maxScore) {
+      scoreEl.style.color = 'var(--c-ps)';
+      Confetti.start();
+    } else if (totalScore > maxScore / 2) {
+      scoreEl.style.color = 'var(--c-lv)';
+    } else {
+      scoreEl.style.color = 'var(--c-rt)';
+    }
+    
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+// Initialize
+Confetti.init();
+new Game();
+
+</script>
+</body>
+</html>
